@@ -16,7 +16,7 @@ export const homeMeta: Record<Lang, PageMeta> = {
   en: {
     title: 'Andrés González | Actuary building AI and risk models',
     description:
-      'UNAM-trained actuary. He builds AI assistants, risk models and actuarial software for pricing, reserves, capital and Mexican insurance regulation.',
+      'UNAM-trained actuary who builds AI assistants, risk models and actuarial software for pricing, reserves, capital and Mexican insurance regulation.',
   },
 };
 
