@@ -1,6 +1,6 @@
 ---
 title: "Buscar en la LISF y la CUSF con IA: asistente RAG para actuarios"
-description: "Un asistente RAG permite buscar en la LISF y la CUSF porque sus artículos se referencian entre leyes y un Ctrl+F no distingue el artículo que define reservas técnicas del que las menciona de paso. El agente indexa cada artículo con un grafo de referencias cruzadas, elimina las alucinaciones de citas y hace que el modelo razone solo sobre el texto real de la ley, amplificando la memoria del actuario sin sustituir su criterio."
+description: "Un asistente RAG permite buscar en la LISF y la CUSF porque sus artículos se referencian entre leyes y un Ctrl+F no distingue el artículo que define reservas técnicas del que las menciona de paso. El agente indexa cada artículo con un grafo de referencias cruzadas, cita el artículo exacto para que puedas comprobarlo y hace que el modelo razone sobre el texto real de la ley, amplificando la memoria del actuario sin sustituir su criterio."
 date: "2026-03-22"
 category: "proyectos-y-analisis"
 lang: "es"
@@ -18,7 +18,7 @@ ficha:
     - { label: "Explorador LISF/CUSF", url: "https://lisf.gonor.me/explorer" }
     - { label: "Versión open-source (HuggingFace)", url: "https://huggingface.co/spaces/GonorAndres/lisf-agent" }
 tags: ["RAG", "LISF", "CUSF", "CNSF", "FTS5", "BM25", "Claude", "FastAPI", "GCP", "referencias-cruzadas"]
-lastModified: "2026-10-03"
+lastModified: "2026-12-28"
 heroImage: "/blog-illustrations/regulation-agent-rag.webp"
 heroAlt: "Artículos vinculados entre dos conjuntos normativos se seleccionan como evidencia para una respuesta conectada con sus fuentes."
 heroCaption: "La recuperación reúne artículos y referencias cruzadas antes de elaborar una respuesta que el lector pueda contrastar."
@@ -124,7 +124,7 @@ La diferencia en calidad es real: Qwen interpreta bien consultas directas sobre 
 
 El asistente cubre la LISF (510 artículos en 13 Títulos) y la CUSF (1,833 disposiciones en 35 Títulos), el marco regulatorio completo del sector asegurador y afianzador en México. En total indexa 2,354 artículos individuales y 2,882 referencias cruzadas entre ambas leyes.
 
-### ¿Cómo evita las alucinaciones de citas?
+### ¿Cómo reduce las citas inventadas?
 
 El sistema usa RAG (Retrieval-Augmented Generation): primero un motor de búsqueda encuentra los artículos relevantes y luego el modelo razona únicamente sobre ese texto real de la ley. Así el modelo cita el artículo 121 porque lo está leyendo, no porque lo esté inventando, a diferencia de la primera versión que fabricaba números de artículo con confianza total.
 
@@ -152,7 +152,7 @@ Sí; es una herramienta para actuarios y profesionales del sector que ya entiend
     },
     {
       "@type": "Question",
-      "name": "¿Cómo evita las alucinaciones de citas?",
+      "name": "¿Cómo reduce las citas inventadas?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "El sistema usa RAG (Retrieval-Augmented Generation): primero un motor de búsqueda encuentra los artículos relevantes y luego el modelo razona únicamente sobre ese texto real de la ley. Así el modelo cita el artículo 121 porque lo está leyendo, no porque lo esté inventando, a diferencia de la primera versión que fabricaba números de artículo con confianza total."

@@ -115,7 +115,7 @@ const { lang } = Astro.props;
     link.addEventListener('click', () => {
       const label = link.querySelector('.font-medium')?.textContent?.trim() ?? 'unknown';
       const method = label.toLowerCase();
-      track('contact_clicked', { method });
+      track('contact_clicked', { method, source: 'contact' });
       const gaName = GA_EVENT[method];
       if (gaName) gaEvent(gaName, { source: 'contact' });
     });
