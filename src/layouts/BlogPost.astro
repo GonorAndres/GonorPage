@@ -113,6 +113,11 @@ const L = {
   readTime: lang === 'es' ? 'Tiempo' : 'Reading',
   series: lang === 'es' ? 'Serie' : 'Series',
   related: lang === 'es' ? 'Relacionados' : 'Related',
+  contactLabel: lang === 'es' ? 'Contacto' : 'Contact',
+  contactText: lang === 'es'
+    ? 'Soy Andrés, actuario; construyo asistentes de IA y modelos de riesgo. Si trabajas en algo parecido, escríbeme.'
+    : 'I am Andrés, an actuary who builds AI assistants and risk models. If you work on something similar, write to me.',
+  contactEmail: lang === 'es' ? 'Correo' : 'Email',
   backToBlog: lang === 'es' ? 'Volver al blog' : 'Back to blog',
 };
 
@@ -373,7 +378,29 @@ const documentDescription = metaDescription(seoDescription ?? description);
         </aside>
       </div>
 
-      <div class="mt-16 pt-6 border-t border-[#1B2A4A]/10">
+      <aside class="mt-16 p-5 md:p-6 rounded-xl bg-[#E8E0D7]" aria-label={L.contactLabel} data-post-contact>
+        <p class="font-serif text-lg leading-[1.6] text-[#1B2A4A] text-left m-0">{L.contactText}</p>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a
+            href="https://www.linkedin.com/in/andres-gonzalez-ortega/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-contact-method="linkedin"
+            class="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1B2A4A] text-[#EDE6DD] font-medium no-underline hover:bg-[#1B2A4A]/90 transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="mailto:gonorandres@ciencias.unam.mx"
+            data-contact-method="email"
+            class="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-xl border-2 border-[#1B2A4A]/20 text-[#1B2A4A] font-medium no-underline hover:border-[#A35E3E] hover:text-[#A35E3E] transition-colors"
+          >
+            {L.contactEmail}
+          </a>
+        </div>
+      </aside>
+
+      <div class="mt-10 pt-6 border-t border-[#1B2A4A]/10">
         <a
           href={backHref}
           class="inline-flex items-center min-h-[44px] font-mono text-[11px] uppercase tracking-[0.12em] text-[#1B2A4A]/70 hover:text-[#A35E3E] no-underline"
@@ -385,7 +412,7 @@ const documentDescription = metaDescription(seoDescription ?? description);
   </article>
 
   <script>
-    import { track } from '../lib/analytics';
+    import { gaEvent, track } from '../lib/analytics';
 
     function enhance() {
       const h1 = document.querySelector('article h1')?.textContent?.trim() ?? '';
@@ -402,8 +429,22 @@ const documentDescription = metaDescription(seoDescription ?? description);
       }
     }
 
+    function wirePostContact() {
+      document.querySelectorAll<HTMLAnchorElement>('[data-post-contact] a').forEach((link) => {
+        if (link.dataset.wired === '1') return;
+        link.dataset.wired = '1';
+        link.addEventListener('click', () => {
+          const method = link.dataset.contactMethod ?? 'unknown';
+          track('contact_clicked', { method, source: 'post' });
+          gaEvent(`click_${method}`, { source: 'post' });
+        });
+      });
+    }
+
     enhance();
+    wirePostContact();
     document.addEventListener('astro:page-load', enhance);
+    document.addEventListener('astro:page-load', wirePostContact);
   </script>
 </BaseLayout>
 

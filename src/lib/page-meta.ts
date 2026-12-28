@@ -9,14 +9,14 @@ export interface PageMeta {
 
 export const homeMeta: Record<Lang, PageMeta> = {
   es: {
-    title: 'Andrés González | plataforma actuarial de software',
+    title: 'Andrés González | Actuario, IA y modelos de riesgo',
     description:
-      'Plataforma actuarial y software actuarial de Andrés González Ortega, actuario por la UNAM. Cubre tarificación, reservas y la regulación LISF y CUSF.',
+      'Andrés González Ortega, actuario por la UNAM, construye asistentes de IA, modelos de riesgo y software actuarial para tarificación, reservas y regulación.',
   },
   en: {
-    title: 'Andrés González | Actuary and data scientist, UNAM',
+    title: 'Andrés González | Actuary building AI and risk models',
     description:
-      'UNAM actuary and data scientist. Actuarial software for pricing and reserves, Mexican insurance regulation, and the data tools behind that work.',
+      'UNAM-trained actuary. He builds AI assistants, risk models and actuarial software for pricing, reserves, capital and Mexican insurance regulation.',
   },
 };
 

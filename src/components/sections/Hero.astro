@@ -142,13 +142,16 @@ const { lang } = Astro.props;
 </script>
 
 <script>
-  import { gaEvent } from '../../lib/analytics';
+  import { gaEvent, track } from '../../lib/analytics';
 
   function wireCvDownload() {
     const cv = document.querySelector('[data-cv-download]');
     if (!cv || (cv as HTMLElement).dataset.wired === '1') return;
     (cv as HTMLElement).dataset.wired = '1';
-    cv.addEventListener('click', () => gaEvent('download_cv', { source: 'hero' }));
+    cv.addEventListener('click', () => {
+      track('contact_clicked', { method: 'cv', source: 'hero' });
+      gaEvent('download_cv', { source: 'hero' });
+    });
   }
 
   wireCvDownload();

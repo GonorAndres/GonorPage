@@ -24,12 +24,12 @@ test.describe('Deploy Gate -- blocks deploy if any fail', () => {
       category: card.querySelector('a .absolute.top-3 span')?.textContent?.trim(),
     })));
     expect(firstSix.map((card) => card.title)).toEqual([
-      'SIMA: Sistema Integral de Modelación Actuarial',
+      'Asistente de Regulación Actuarial',
       'CreditGraph: Riesgo Crediticio con Topología de Grafos',
-      'Plataforma de Datos en GCP para Seguros',
       'Risk Analyst: Análisis Cuantitativo de Riesgos',
-      'La Máquina de Atención de Proust',
-      'Motion Commerce Lab: del anuncio a la compra',
+      'SIMA: Sistema Integral de Modelación Actuarial',
+      'Agente de voz: una IA que contesta por ti',
+      'Plataforma de Datos en GCP para Seguros',
     ]);
   });
 

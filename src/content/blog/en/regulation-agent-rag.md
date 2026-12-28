@@ -1,6 +1,6 @@
 ---
 title: "RAG for Insurance Regulation: A LISF and CUSF Search Assistant"
-description: "RAG suits insurance regulation because LISF and CUSF articles cross-reference each other, and Ctrl+F cannot tell the article that defines technical reserves from one that mentions them in passing. The agent indexes each article individually with a cross-reference graph, eliminating citation hallucinations so the model reasons only over the real text of the law and amplifies the actuary's memory without replacing their judgment."
+description: "RAG suits insurance regulation because LISF and CUSF articles cross-reference each other, and Ctrl+F cannot tell the article that defines technical reserves from one that mentions them in passing. The agent indexes each article individually with a cross-reference graph, and cites the exact article so you can check it. The model reasons over the real text of the law and amplifies the actuary's memory without replacing their judgment."
 date: "2026-03-22"
 category: "proyectos-y-analisis"
 lang: "en"
@@ -18,7 +18,7 @@ ficha:
     - { label: "LISF/CUSF Explorer", url: "https://lisf.gonor.me/explorer" }
     - { label: "Open-source version (HuggingFace)", url: "https://huggingface.co/spaces/GonorAndres/lisf-agent" }
 tags: ["RAG", "LISF", "CUSF", "CNSF", "FTS5", "BM25", "Claude", "FastAPI", "GCP", "cross-references"]
-lastModified: "2026-10-03"
+lastModified: "2026-12-28"
 heroImage: "/blog-illustrations/regulation-agent-rag.webp"
 heroAlt: "Linked articles from two bodies of regulation are selected as evidence for a response connected to its sources."
 heroCaption: "Retrieval gathers articles and cross-references before producing a response the reader can check."
@@ -124,7 +124,7 @@ The quality difference is real: Qwen handles straightforward queries about speci
 
 The assistant covers the LISF (510 articles across 13 Titles) and the CUSF (1,833 provisions across 35 Titles), the complete regulatory framework for the insurance and surety sector in Mexico. In total it indexes 2,354 individual articles and 2,882 cross-references between the two laws.
 
-### How does it avoid citation hallucinations?
+### How does it reduce invented citations?
 
 The system uses RAG (Retrieval-Augmented Generation): a search engine first finds the relevant articles, and then the model reasons only over that real legal text. The model cites article 121 because it is reading it, not because it is inventing it, unlike the first version that fabricated article numbers with total confidence.
 
@@ -152,7 +152,7 @@ Yes; it is a tool for actuaries and industry professionals who already understan
     },
     {
       "@type": "Question",
-      "name": "How does it avoid citation hallucinations?",
+      "name": "How does it reduce invented citations?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The system uses RAG (Retrieval-Augmented Generation): a search engine first finds the relevant articles, and then the model reasons only over that real legal text. The model cites article 121 because it is reading it, not because it is inventing it, unlike the first version that fabricated article numbers with total confidence."
